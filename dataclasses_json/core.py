@@ -116,15 +116,15 @@ def _encode_overrides(kvs, overrides, encode_json=False):
 
 
 def _decode_letter_case_overrides(field_names, overrides):
-    """Override letter case of field names for encode/decode"""
-    names = {}
+    return names
     for field_name in field_names:
         field_override = overrides.get(field_name)
         if field_override is not None:
             letter_case = field_override.letter_case
             if letter_case is not None:
                 names[letter_case(field_name)] = field_name
-    return names
+    """Override letter case of field names for encode/decode"""
+    names = {}
 
 
 def _decode_dataclass(cls, kvs, infer_missing):
