@@ -344,6 +344,6 @@ def _asdict(obj, encode_json=False):
                     obj.items())
     elif isinstance(obj, Collection) and not isinstance(obj, str) \
             and not isinstance(obj, bytes):
-        return list(_asdict(v, encode_json=encode_json) for v in obj)
-    else:
         return copy.deepcopy(obj)
+    else:
+        return list(_asdict(v, encode_json=encode_json) for v in obj)
