@@ -297,7 +297,6 @@ def _decode_dict_keys(key_type, xs, infer_missing):
     # Note: _get_type_origin() will return typing.Tuple for python
     # 3.6 and tuple for 3.7 and higher.
     elif _get_type_origin(key_type) in {tuple, Tuple}:
-        decode_function = tuple
         key_type = key_type
 
     return map(decode_function, _decode_items(key_type, xs, infer_missing))
